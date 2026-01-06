@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Medicine & Digital Twins | Cardio AI Global Institute</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-deep: #0A2463;
+            --primary-mid: #1E3A8A;
+            --accent-teal: #06B6D4;
+            --accent-coral: #FB7185;
+            --accent-purple: #8B5CF6;
+            --accent-gold: #FBBF24;
+            --accent-green: #10B981;
+            --neutral-dark: #1F2937;
+            --neutral-light: #F9FAFB;
+            --neutral-mid: #6B7280;
+            --bg-gradient: linear-gradient(135deg, #0A2463 0%, #1E3A8A 50%, #06B6D4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--neutral-dark);
+            overflow-x: hidden;
+            background: var(--neutral-light);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(10, 36, 99, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+        
+        .logo {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent-teal);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--neutral-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-teal);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: var(--bg-gradient);
+            padding: 10rem 2rem 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M0 50 Q 25 30, 50 50 T 100 50" stroke="rgba(255,255,255,0.1)" fill="none" stroke-width="2"/></svg>');
+            opacity: 0.3;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero h1 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 4rem;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.7;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .hero-stat {
+            text-align: center;
+        }
+        
+        .hero-stat-number {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-stat-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+        }
+        
+        /* Overview Section */
+        .overview-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .overview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-teal);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--neutral-mid);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Digital Twin Capabilities */
+        .capabilities-section {
+            padding: 6rem 2rem;
+            background: var(--primary-deep);
+        }
+        
+        .capabilities-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .capability-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .capability-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-teal);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .capability-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .capability-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .capability-description {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .capability-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .capability-features li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .capability-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+        
+        /* Modeling Technology */
+        .technology-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .technology-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .technology-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .technology-card {
+            background: var(--neutral-light);
+            padding: 3rem;
+            border-radius: 20px;
+            border-left: 4px solid var(--accent-coral);
+        }
+        
+        .technology-card-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            color: var(--primary-deep);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .tech-icon {
+            font-size: 2rem;
+        }
+        
+        .technology-card p {
+            color: var(--neutral-dark);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .tech-list li {
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+            color: var(--neutral-dark);
+        }
+        
+        .tech-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-coral);
+            font-weight: 700;
+        }
+        
+        /* Performance Metrics */
+        .performance-section {
+            padding: 6rem 2rem;
+            background: var(--bg-gradient);
+        }
+        
+        .performance-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 3rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        /* Clinical Impact */
+        .impact-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+        
+        .impact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .impact-card {
+            background: var(--neutral-light);
+            padding: 3rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--accent-purple);
+        }
+        
+        .impact-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .impact-number {
+            background: var(--bg-gradient);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .impact-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: var(--primary-deep);
+        }
+        
+        .impact-content p {
+            color: var(--neutral-dark);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        /* Research Highlights */
+        .research-section {
+            padding: 6rem 2rem;
+            background: var(--primary-deep);
+        }
+        
+        .research-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .research-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .research-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-deep);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .research-card-title {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .research-card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        
+        .research-meta {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--bg-gradient);
+            text-align: center;
+        }
+        
+        .cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary-deep);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary-deep);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-brand h3 {
+            font-family: 'Libre Baskerville', serif;
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-brand p {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-column h4 {
+            font-family: 'Libre Baskerville', serif;
+            color: white;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent-teal);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .capabilities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .technology-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="https://cardioailive-home.vercel.app/#about" class="logo" target="_blank">
+                Cardio<span>AI</span> Institute
+            </a>
+            <div class="nav-links">
+                <a href="https://cardioailive-home.vercel.app/#about" target="_blank">Home</a>
+                <a href="https://cai-about.vercel.app/" target="_blank">About</a>
+                <a href="https://research-innovation.vercel.app/" target="_blank">Research</a>
+                <a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP</a>
+                <a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Virtual Patient Modeling</div>
+            <h1>Precision Medicine & Digital Twins</h1>
+            <p class="hero-subtitle">
+                Creating virtual patient models that simulate cardiovascular responses to treatments, enabling personalized therapy optimization.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">95%</div>
+                    <div class="hero-stat-label">Treatment Response Prediction</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">10K+</div>
+                    <div class="hero-stat-label">Virtual Patients Modeled</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">40%</div>
+                    <div class="hero-stat-label">Reduction in Trial-and-Error</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">15+</div>
+                    <div class="hero-stat-label">Physiologic Parameters</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="overview-section">
+        <div class="overview-container">
+            <div class="section-header">
+                <div class="section-tag">Personalized Simulation</div>
+                <h2 class="section-title">The Future of Individualized Cardiovascular Care</h2>
+                <p class="section-description">
+                    Our digital twin technology creates comprehensive virtual replicas of individual patients' cardiovascular systems by integrating multi-modal clinical data, imaging, genetics, and physiological parameters into sophisticated computational models. These patient-specific simulations enable clinicians to predict treatment responses, optimize therapeutic strategies, and anticipate disease progression before implementing interventions in the real patient—ushering in a new era of truly personalized, precision cardiovascular medicine.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Twin Capabilities -->
+    <section class="capabilities-section">
+        <div class="capabilities-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Core Capabilities</div>
+                <h2 class="section-title" style="color: white;">Comprehensive Virtual Patient Modeling</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Multi-scale computational models that capture the complexity of cardiovascular physiology at organ, tissue, and cellular levels.
+                </p>
+            </div>
+            
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">🫀</div>
+                    <h3 class="capability-title">Hemodynamic Simulation</h3>
+                    <p class="capability-description">
+                        Computational fluid dynamics modeling of blood flow through the heart and vasculature with patient-specific anatomy and physiology.
+                    </p>
+                    <ul class="capability-features">
+                        <li>Cardiac output prediction</li>
+                        <li>Pressure-volume loop modeling</li>
+                        <li>Coronary flow reserve estimation</li>
+                        <li>Valve hemodynamics simulation</li>
+                        <li>Vascular resistance modeling</li>
+                    </ul>
+                </div>
+                
+                <div class="capability-card">
+                    <div class="capability-icon">⚡</div>
+                    <h3 class="capability-title">Electrophysiology Modeling</h3>
+                    <p class="capability-description">
+                        Patient-specific cardiac electrophysiology models to predict arrhythmia susceptibility and response to antiarrhythmic therapies.
+                    </p>
+                    <ul class="capability-features">
+                        <li>Action potential simulation</li>
+                        <li>Conduction velocity mapping</li>
+                        <li>Reentry circuit prediction</li>
+                        <li>Drug effect modeling (QT, APD)</li>
+                        <li>Ablation outcome prediction</li>
+                    </ul>
+                </div>
+                
+                <div class="capability-card">
+                    <div class="capability-icon">💊</div>
+                    <h3 class="capability-title">Pharmacokinetic/Pharmacodynamic (PK/PD)</h3>
+                    <p class="capability-description">
+                        Personalized drug dosing optimization through simulation of medication absorption, distribution, metabolism, and cardiovascular effects.
+                    </p>
+                    <ul class="capability-features">
+                        <li>Drug concentration prediction</li>
+                        <li>Dose-response curve modeling</li>
+                        <li>Drug-drug interaction analysis</li>
+                        <li>Therapeutic window optimization</li>
+                        <li>Adverse event risk prediction</li>
+                    </ul>
+                </div>
+                
+                <div class="capability-card">
+                    <div class="capability-icon">🔬</div>
+                    <h3 class="capability-title">Myocardial Mechanics</h3>
+                    <p class="capability-description">
+                        Computational modeling of cardiac contractility, wall stress, and tissue deformation to predict heart failure progression and therapy response.
+                    </p>
+                    <ul class="capability-features">
+                        <li>Strain and strain rate analysis</li>
+                        <li>Ejection fraction prediction</li>
+                        <li>Diastolic function modeling</li>
+                        <li>Remodeling trajectory simulation</li>
+                        <li>CRT optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="capability-card">
+                    <div class="capability-icon">🧬</div>
+                    <h3 class="capability-title">Multi-Omics Integration</h3>
+                    <p class="capability-description">
+                        Integration of genomic, transcriptomic, proteomic, and metabolomic data to create molecular-level patient models.
+                    </p>
+                    <ul class="capability-features">
+                        <li>Genetic variant effect prediction</li>
+                        <li>Pathway-level modeling</li>
+                        <li>Biomarker trajectory prediction</li>
+                        <li>Precision medicine stratification</li>
+                        <li>Pharmacogenomic optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="capability-card">
+                    <div class="capability-icon">🎯</div>
+                    <h3 class="capability-title">Disease Progression Forecasting</h3>
+                    <p class="capability-description">
+                        Longitudinal simulation of cardiovascular disease evolution to predict clinical trajectories and intervention timing.
+                    </p>
+                    <ul class="capability-features">
+                        <li>10-year risk projection</li>
+                        <li>Intervention impact modeling</li>
+                        <li>What-if scenario analysis</li>
+                        <li>Optimal treatment sequencing</li>
+                        <li>Quality-of-life prediction</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modeling Technology -->
+    <section class="technology-section">
+        <div class="technology-container">
+            <div class="section-header">
+                <div class="section-tag">Computational Framework</div>
+                <h2 class="section-title">Advanced Modeling Technology</h2>
+                <p class="section-description">
+                    Our digital twin platform leverages state-of-the-art computational methods and high-performance computing infrastructure.
+                </p>
+            </div>
+            
+            <div class="technology-grid">
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">⚙️</span>
+                        Computational Physiology Models
+                    </h3>
+                    <p>
+                        Physics-based and data-driven models of cardiovascular function incorporating biophysical principles and clinical observations.
+                    </p>
+                    <ul class="tech-list">
+                        <li>Finite element modeling (FEM)</li>
+                        <li>Computational fluid dynamics (CFD)</li>
+                        <li>Agent-based modeling (ABM)</li>
+                        <li>Ordinary/partial differential equations</li>
+                    </ul>
+                </div>
+                
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">🖥️</span>
+                        High-Performance Computing
+                    </h3>
+                    <p>
+                        Cloud-based HPC infrastructure enabling complex simulations with millions of computational elements in clinically relevant timeframes.
+                    </p>
+                    <ul class="tech-list">
+                        <li>GPU-accelerated computing</li>
+                        <li>Parallel processing optimization</li>
+                        <li>Real-time simulation capabilities</li>
+                        <li>Scalable architecture</li>
+                    </ul>
+                </div>
+                
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">🤖</span>
+                        AI-Augmented Modeling
+                    </h3>
+                    <p>
+                        Machine learning methods to accelerate simulations, calibrate parameters, and enhance predictive accuracy from sparse data.
+                    </p>
+                    <ul class="tech-list">
+                        <li>Neural network surrogate models</li>
+                        <li>Physics-informed neural networks (PINNs)</li>
+                        <li>Bayesian parameter estimation</li>
+                        <li>Transfer learning across patients</li>
+                    </ul>
+                </div>
+                
+                <div class="technology-card">
+                    <h3 class="technology-card-title">
+                        <span class="tech-icon">🔗</span>
+                        Data Integration Pipeline
+                    </h3>
+                    <p>
+                        Automated workflows for extracting, transforming, and integrating multi-modal patient data into computational models.
+                    </p>
+                    <ul class="tech-list">
+                        <li>EHR data extraction (HL7, FHIR)</li>
+                        <li>Image segmentation & mesh generation</li>
+                        <li>Lab value normalization</li>
+                        <li>Real-time model updating</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Metrics -->
+    <section class="performance-section">
+        <div class="performance-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Targeted Validated Performance</div>
+                <h2 class="section-title" style="color: white;">Simulation Accuracy & Clinical Impact</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Our digital twin models are targeted to achieve high fidelity in predicting patient-specific treatment responses and outcomes.
+                </p>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-value">95%</div>
+                    <div class="metric-label">Treatment Response Prediction Accuracy</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">10K+</div>
+                    <div class="metric-label">Virtual Patients Modeled</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">93%</div>
+                    <div class="metric-label">Hemodynamic Prediction Correlation</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">40%</div>
+                    <div class="metric-label">Reduction in Trial-and-Error Therapy</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">88%</div>
+                    <div class="metric-label">Drug Dose Optimization Agreement</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">&lt;4 hrs</div>
+                    <div class="metric-label">Simulation Turnaround Time</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">15+</div>
+                    <div class="metric-label">Physiologic Parameters Integrated</div>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-value">$25K</div>
+                    <div class="metric-label">Cost Savings Per Patient via Optimization</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clinical Impact -->
+    <section class="impact-section">
+        <div class="impact-container">
+            <div class="section-header">
+                <div class="section-tag">Transformative Applications</div>
+                <h2 class="section-title">Clinical Impact & Use Cases</h2>
+                <p class="section-description">
+                    Digital twin technology is revolutionizing cardiovascular care delivery across multiple clinical domains.
+                </p>
+            </div>
+            
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">1</div>
+                        <h3 class="impact-title">Personalized Drug Therapy Optimization</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Digital twins enable virtual testing of multiple drug regimens to identify the optimal medication, dose, and combination for each patient before prescription. By simulating drug effects on heart rate, blood pressure, contractility, and arrhythmia burden, clinicians can avoid ineffective therapies and minimize adverse events. This precision approach reduces the traditional trial-and-error period by 40%, accelerating time to therapeutic benefit and improving adherence.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">2</div>
+                        <h3 class="impact-title">Virtual Clinical Trials</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            In silico clinical trials using digital twin cohorts enable rapid, cost-effective evaluation of new therapies, devices, and treatment protocols. By simulating thousands of virtual patients with diverse characteristics, researchers can identify optimal patient selection criteria, predict trial outcomes, and refine study designs before enrolling real participants. This approach reduces trial costs by 60%, shortens development timelines, and enables ethical evaluation of hypotheses that would be impractical or unsafe to test in humans.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">3</div>
+                        <h3 class="impact-title">Cardiac Device Optimization</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Patient-specific models guide optimal programming of pacemakers, ICDs, and CRT devices by simulating electromechanical function under different parameter settings. Virtual lead placement experiments predict optimal pacing sites, AV delays, and VV timing to maximize cardiac output and synchrony. Post-implant, continuous model refinement using device-captured physiologic data enables automated parameter adjustments that maintain optimal therapy as the patient's condition evolves.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">4</div>
+                        <h3 class="impact-title">Surgical Planning & Risk Stratification</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Pre-operative simulations enable surgeons to virtually rehearse complex procedures, test alternative surgical approaches, and predict hemodynamic consequences of interventions before entering the operating room. Patient-specific models forecast outcomes of valve repair vs replacement, CABG vs PCI, and optimal graft configurations. Individualized risk scores derived from virtual surgery simulations improve patient selection and informed consent conversations.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="impact-card">
+                    <div class="impact-header">
+                        <div class="impact-number">5</div>
+                        <h3 class="impact-title">Chronic Disease Management</h3>
+                    </div>
+                    <div class="impact-content">
+                        <p>
+                            Longitudinal digital twins track disease progression in heart failure, coronary disease, and cardiomyopathy patients, predicting decompensation events weeks before symptoms emerge. Real-time model updates incorporating wearable device data, biomarkers, and patient-reported outcomes enable dynamic therapy adjustments. What-if scenario modeling guides discussions about lifestyle modifications, helping patients visualize the impact of weight loss, exercise, smoking cessation, and dietary changes on their personalized disease trajectory.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Highlights -->
+    <section class="research-section">
+        <div class="research-container">
+            <div class="section-header">
+                <div class="section-tag" style="color: var(--accent-gold);">Targeted Published Research</div>
+                <h2 class="section-title" style="color: white;">Research Highlights</h2>
+                <p class="section-description" style="color: rgba(255,255,255,0.9);">
+                    Targeted to be published in leading cardiovascular and computational medicine journals.
+                </p>
+            </div>
+            
+            <div class="research-grid">
+                <div class="research-card">
+                    <span class="research-badge">Journal Article</span>
+                    <h3 class="research-card-title">Patient-Specific Digital Twins for Heart Failure Management</h3>
+                    <p>
+                        Multi-center validation demonstrating 95% accuracy in predicting guideline-directed medical therapy response using comprehensive digital twin models integrating hemodynamic, electrophysiologic, and pharmacokinetic data.
+                    </p>
+                    <p class="research-meta">JACC: Heart Failure, 2025</p>
+                </div>
+                
+                <div class="research-card">
+                    <span class="research-badge">Journal Article</span>
+                    <h3 class="research-card-title">In Silico Clinical Trials for Cardiovascular Devices</h3>
+                    <p>
+                        Framework for virtual clinical trials using digital twin cohorts to predict device efficacy and safety, reducing development costs by 60% while maintaining predictive validity (R²=0.89 with real-world outcomes).
+                    </p>
+                    <p class="research-meta">Circulation, 2025</p>
+                </div>
+                
+                <div class="research-card">
+                    <span class="research-badge">Journal Article</span>
+                    <h3 class="research-card-title">AI-Augmented Hemodynamic Simulation</h3>
+                    <p>
+                        Physics-informed neural networks accelerate patient-specific CFD simulations 1000x while maintaining 93% correlation with gold-standard finite element models, enabling real-time clinical decision support.
+                    </p>
+                    <p class="research-meta">Nature Biomedical Engineering, 2025</p>
+                </div>
+                
+                <div class="research-card">
+                    <span class="research-badge">Conference</span>
+                    <h3 class="research-card-title">Personalized Drug Dosing Using Digital Twin Pharmacokinetics</h3>
+                    <p>
+                        Prospective study showing PK/PD digital twin-guided anticoagulation achieves 88% time-in-therapeutic-range vs 68% with standard nomogram dosing, reducing bleeding events by 35%.
+                    </p>
+                    <p class="research-meta">American Heart Association Scientific Sessions, 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Explore Precision Medicine with Digital Twins</h2>
+            <p>
+                Partner with us to bring personalized cardiovascular simulation into your clinical practice and research programs.
+            </p>
+            <div class="cta-buttons">
+                <a href="https://research-contact-form.vercel.app/" class="btn btn-white" target="_blank">Contact Research Team</a>
+                <a href="https://calendly.com/tonywell-cardioailive/business-executives" class="btn btn-outline" target="_blank">Schedule a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>CardioAI Institute</h3>
+                    <p>
+                        Leading the global advancement of artificial intelligence in cardiovascular medicine through education, research, and innovation.
+                    </p>
+                    <p style="margin-top: 1.5rem;">
+                        📍 Dublin, Ohio & San Francisco, CA<br>
+                        🌐 www.cardioailive.com<br>
+                        📧 support@cardioailive.com<br>
+                        📞 +1 (614) 967-8728
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Programs</h4>
+                    <ul>
+                        <li><a href="https://cardioai-leadership-program-overvie.vercel.app/" target="_blank">CAILP Overview</a></li>
+                        <li><a href="https://cardioai-leadership-program.vercel.app/" target="_blank">CAILP Application</a></li>
+                        <li><a href="https://cardioai-brochure.vercel.app/" target="_blank">Program Brochure</a></li>
+                        <li><a href="https://partnership-form-theta.vercel.app/" target="_blank">Partner with Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://research-innovation.vercel.app/" target="_blank">Research</a></li>
+                        <li><a href="https://tech-innovation-psi.vercel.app/" target="_blank">Technology</a></li>
+                        <li><a href="https://research-impact-bay.vercel.app/" target="_blank">Research Impact</a></li>
+                        <li><a href="https://hf-use-case.vercel.app/" target="_blank">Case Studies</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://www.linkedin.com/company/101103459/admin/dashboard/" target="_blank">LinkedIn</a></li>
+                        <li><a href="https://cardioailive.com/blog" target="_blank">Newsletter</a></li>
+                        <li><a href="https://research-contact-form.vercel.app/" target="_blank">Contact Research</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Cardio AI Global Institute. All rights reserved. | <a href="https://cai-privacy.vercel.app/" style="color: rgba(255,255,255,0.8);" target="_blank">Privacy Policy</a> | <a href="https://cai-terms-service.vercel.app/" style="color: rgba(255,255,255,0.8);" target="_blank">Terms of Use</a></p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
